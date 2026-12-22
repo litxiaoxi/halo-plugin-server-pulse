@@ -6,6 +6,7 @@ const props = defineProps<{
   history: HistoryPoint[];
 }>();
 
+
 const SERIES = [
   { key: "cpuPercent", label: "CPU", color: "#6d5dfc" },
   { key: "memoryPercent", label: "内存", color: "#0ea5e9" },
@@ -30,7 +31,6 @@ const paths = computed(() => {
     return {
       ...series,
       line,
-      area: `${line} L99,100 L1,100 Z`,
     };
   });
 });
@@ -63,15 +63,14 @@ const paths = computed(() => {
           class="sp-chart-grid"
           vector-effect="non-scaling-stroke"
         />
-        <g v-for="series in paths" :key="series.key">
-          <path :d="series.area" :fill="series.color" class="sp-chart-area" />
-          <path
-            :d="series.line"
-            :stroke="series.color"
-            class="sp-chart-line"
-            vector-effect="non-scaling-stroke"
-          />
-        </g>
+        <path
+          v-for="series in paths"
+          :key="series.key"
+          :d="series.line"
+          :stroke="series.color"
+          class="sp-chart-line"
+          vector-effect="non-scaling-stroke"
+        />
       </svg>
     </div>
   </div>
@@ -86,9 +85,9 @@ const paths = computed(() => {
   min-width: 0;
   min-height: 0;
   padding: 11px 13px 9px;
-  border: 1px solid #eef1f6;
+  border: 1px solid var(--sp-color-border, #eef1f6);
   border-radius: 14px;
-  background: linear-gradient(180deg, #fbfcfe 0%, #f7f9fc 100%);
+  background: linear-gradient(180deg, var(--sp-color-surface-subtle, #f8fafc) 0%, var(--sp-color-surface-muted, #f2f4f7) 100%);
 }
 
 .sp-chart-head {
@@ -100,7 +99,7 @@ const paths = computed(() => {
 }
 
 .sp-chart-title {
-  color: #667085;
+  color: var(--sp-color-fg-muted, #667085);
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
@@ -110,7 +109,7 @@ const paths = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-size: 11px;
   line-height: 1.2;
 }
@@ -140,13 +139,9 @@ const paths = computed(() => {
 }
 
 .sp-chart-grid {
-  stroke: #e6eaf1;
+  stroke: var(--sp-color-border, #eef1f6);
   stroke-dasharray: 2 3;
   stroke-width: 1;
-}
-
-.sp-chart-area {
-  opacity: 0.05;
 }
 
 .sp-chart-line {

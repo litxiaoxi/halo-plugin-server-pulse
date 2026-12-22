@@ -495,6 +495,41 @@ onUnmounted(() => {
 </template>
 
 <style>
+.sp-widget-body,
+.sp-title,
+.sp-pill {
+  --sp-color-fg: var(--ui-color-foreground, #101828);
+  --sp-color-fg-secondary: var(--ui-color-foreground-secondary, #475467);
+  --sp-color-fg-muted: var(--ui-color-foreground-muted, #667085);
+  --sp-color-fg-subtle: var(--ui-color-foreground-subtle, #98a2b3);
+  --sp-color-surface: var(--ui-color-surface, #ffffff);
+  --sp-color-surface-subtle: var(--ui-color-surface-subtle, #f8fafc);
+  --sp-color-surface-muted: var(--ui-color-surface-muted, #f2f4f7);
+  --sp-color-surface-fill: var(--ui-color-surface-fill, #e9edf3);
+  --sp-color-border: var(--ui-color-border, #eef1f6);
+  --sp-color-border-strong: var(--ui-color-border-strong, #d0d5dd);
+  --sp-color-success: var(--ui-color-success, #12b76a);
+  --sp-color-warning: var(--ui-color-warning, #f59e0b);
+}
+
+/* Halo < 2.28 has no --ui-color-* tokens; keep the fallbacks theme-aware there. */
+[data-theme="dark"] .sp-widget-body,
+[data-theme="dark"] .sp-title,
+[data-theme="dark"] .sp-pill {
+  --sp-color-fg: var(--ui-color-foreground, #f2f4f7);
+  --sp-color-fg-secondary: var(--ui-color-foreground-secondary, #d0d5dd);
+  --sp-color-fg-muted: var(--ui-color-foreground-muted, #98a2b3);
+  --sp-color-fg-subtle: var(--ui-color-foreground-subtle, #7d8899);
+  --sp-color-surface: var(--ui-color-surface, #1a1d24);
+  --sp-color-surface-subtle: var(--ui-color-surface-subtle, #14171d);
+  --sp-color-surface-muted: var(--ui-color-surface-muted, #22262f);
+  --sp-color-surface-fill: var(--ui-color-surface-fill, #2a2f3a);
+  --sp-color-border: var(--ui-color-border, #2e3440);
+  --sp-color-border-strong: var(--ui-color-border-strong, #3c4453);
+  --sp-color-success: var(--ui-color-success, #3dd68c);
+  --sp-color-warning: var(--ui-color-warning, #f0a13a);
+}
+
 .sp-widget-body {
   --sp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   padding: 12px 16px 10px;
@@ -503,7 +538,7 @@ onUnmounted(() => {
 .sp-title {
   display: block;
   overflow: hidden;
-  color: #101828;
+  color: var(--sp-color-fg, #101828);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -567,8 +602,8 @@ onUnmounted(() => {
 }
 
 .sp-metric--skeleton {
-  background: #f8fafc;
-  box-shadow: inset 0 0 0 1px #f0f2f6;
+  background: var(--sp-color-surface-subtle, #f8fafc);
+  box-shadow: inset 0 0 0 1px var(--sp-color-border, #eef1f6);
 }
 
 .sp-metric .sp-ring {
@@ -600,7 +635,7 @@ onUnmounted(() => {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  color: #475467;
+  color: var(--sp-color-fg-secondary, #475467);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -618,7 +653,7 @@ onUnmounted(() => {
 .sp-percent {
   display: none;
   align-items: baseline;
-  color: #101828;
+  color: var(--sp-color-fg, #101828);
   font-family: var(--sp-mono);
   font-size: 22px;
   font-variant-numeric: tabular-nums;
@@ -630,7 +665,7 @@ onUnmounted(() => {
 
 .sp-percent small {
   margin-left: 1px;
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-size: 11px;
   font-weight: 500;
 }
@@ -640,7 +675,7 @@ onUnmounted(() => {
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(16, 24, 40, 0.06);
+  background: var(--sp-color-surface-muted, #f2f4f7);
 }
 
 .sp-bar > span {
@@ -653,7 +688,7 @@ onUnmounted(() => {
 
 .sp-sub {
   overflow: hidden;
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
@@ -674,8 +709,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   padding-top: 8px;
-  border-top: 1px solid #f2f4f7;
-  color: #667085;
+  border-top: 1px solid var(--sp-color-border, #eef1f6);
+  color: var(--sp-color-fg-muted, #667085);
   font-size: 11.5px;
   line-height: 1.3;
 }
@@ -692,7 +727,7 @@ onUnmounted(() => {
 
 .sp-footer-updated {
   flex: none;
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-variant-numeric: tabular-nums;
 }
 
@@ -723,17 +758,22 @@ onUnmounted(() => {
 
 .sp-pill--live {
   color: #067647;
-  background: #ecfdf3;
+  background: rgba(18, 183, 106, 0.14);
+  color: color-mix(in srgb, var(--sp-color-success, #12b76a) 55%, var(--sp-color-fg, #101828));
+  background: color-mix(in srgb, var(--sp-color-success, #12b76a) 14%, transparent);
 }
 
 .sp-pill--warn {
   color: #b54708;
-  background: #fffaeb;
+  background: rgba(245, 158, 11, 0.16);
+  color: color-mix(in srgb, var(--sp-color-warning, #f59e0b) 55%, var(--sp-color-fg, #101828));
+  background: color-mix(in srgb, var(--sp-color-warning, #f59e0b) 16%, transparent);
 }
 
 .sp-pill--muted {
   color: #667085;
-  background: #f2f4f7;
+  color: color-mix(in srgb, var(--sp-color-fg-muted, #667085) 75%, var(--sp-color-fg, #101828));
+  background: var(--sp-color-surface-muted, #f2f4f7);
 }
 
 .sp-dot {
@@ -765,8 +805,8 @@ onUnmounted(() => {
   margin-bottom: 1px;
   place-items: center;
   border-radius: 9px;
-  background: #f2f4f7;
-  color: #667085;
+  background: var(--sp-color-surface-muted, #f2f4f7);
+  color: var(--sp-color-fg-muted, #667085);
 }
 
 .sp-state-icon svg {
@@ -785,7 +825,7 @@ onUnmounted(() => {
 
 .sp-state-title {
   margin: 0;
-  color: #344054;
+  color: var(--sp-color-fg, #101828);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -794,7 +834,7 @@ onUnmounted(() => {
 .sp-state-text {
   max-width: 36em;
   margin: 0;
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-size: 11.5px;
   line-height: 1.5;
 }
@@ -803,10 +843,10 @@ onUnmounted(() => {
   height: 26px;
   margin-top: 2px;
   padding: 0 12px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--sp-color-border-strong, #d0d5dd);
   border-radius: 7px;
-  background: #fff;
-  color: #344054;
+  background: var(--sp-color-surface, #ffffff);
+  color: var(--sp-color-fg, #101828);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -814,8 +854,20 @@ onUnmounted(() => {
 }
 
 .sp-state-button:hover {
-  border-color: #b8c0cc;
-  background: #f9fafb;
+  border-color: var(--sp-color-fg-subtle, #b8c0cc);
+  background: var(--sp-color-surface-subtle, #f8fafc);
+}
+
+.sp-skeleton-ring,
+.sp-skeleton-line {
+  background: linear-gradient(
+    90deg,
+    var(--sp-color-surface-muted, #f2f4f7) 25%,
+    var(--sp-color-surface-fill, #e9edf3) 37%,
+    var(--sp-color-surface-muted, #f2f4f7) 63%
+  );
+  background-size: 400% 100%;
+  animation: sp-shimmer 1.4s ease infinite;
 }
 
 .sp-skeleton-ring {
@@ -823,17 +875,11 @@ onUnmounted(() => {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #f2f4f7 25%, #e9edf3 37%, #f2f4f7 63%);
-  background-size: 400% 100%;
-  animation: sp-shimmer 1.4s ease infinite;
 }
 
 .sp-skeleton-line {
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #f2f4f7 25%, #e9edf3 37%, #f2f4f7 63%);
-  background-size: 400% 100%;
-  animation: sp-shimmer 1.4s ease infinite;
 }
 
 .sp-skeleton-line--label {
@@ -847,12 +893,15 @@ onUnmounted(() => {
 @keyframes sp-pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(18, 183, 106, 0.35);
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 35%, transparent);
   }
   70% {
     box-shadow: 0 0 0 6px rgba(18, 183, 106, 0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(18, 183, 106, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent);
   }
 }
 

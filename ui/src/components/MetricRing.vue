@@ -65,7 +65,7 @@ const offset = computed(() => CIRCUMFERENCE * (1 - clamped.value / 100));
   flex: none;
   width: 58px;
   height: 58px;
-  color: #101828;
+  color: var(--sp-color-fg, #101828);
   font-family: var(--sp-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 }
 
@@ -77,7 +77,7 @@ const offset = computed(() => CIRCUMFERENCE * (1 - clamped.value / 100));
 
 .sp-ring-track {
   fill: none;
-  stroke: #eef0f5;
+  stroke: var(--sp-color-surface-muted, #f2f4f7);
   stroke-width: 5.5;
 }
 
@@ -106,7 +106,7 @@ const offset = computed(() => CIRCUMFERENCE * (1 - clamped.value / 100));
 }
 
 .sp-ring-value small {
-  color: #98a2b3;
+  color: var(--sp-color-fg-subtle, #98a2b3);
   font-size: 9px;
   font-weight: 500;
   line-height: 1;
