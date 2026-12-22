@@ -114,10 +114,10 @@ GET /apis/api.serverpulse.halo.run/v1alpha1/metrics
 
 ## 开发
 
-需要 JDK 21、Node.js 22+ 与 pnpm 10。Windows 本机可使用：
+需要 JDK 21、Node.js 22+ 与 pnpm 10。Windows 可使用：
 
-```bash
-set JAVA_HOME=D:\Develop\jdk\jdk-21
+```bat
+set JAVA_HOME=C:\path\to\jdk-21
 gradlew.bat clean build
 ```
 
@@ -137,12 +137,6 @@ pnpm install
 pnpm build        # 输出 ui/build/dist
 pnpm type-check
 ```
-
-本地 Halo 联调实例可按 [docs/RELEASE.md](docs/RELEASE.md) 手动启动；`ui` 的 dev 模式会直接写入 `build/resources/main/console`，方便配合本地实例热更新。
-
-### 本地 Halo 联调
-
-本项目没有 Docker 依赖。可使用 Halo 官方 JAR + H2 在本机验证，步骤见 [docs/RELEASE.md](docs/RELEASE.md)。
 
 ## 兼容性
 
